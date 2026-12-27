@@ -1,0 +1,76 @@
+name: Build Windows & macOS
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Build Tauri v2 (Windows x64)
+        run: npx --yes @tauri-apps/cli@2 build
+      - name: Collect Windows artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-win | Out-Null
+          Copy-Item "src-tauri/target/release/xiaban-muyu.exe" "dist-win/下班木鱼_Win绿色单文件版.exe"
+          Get-ChildItem "src-tauri/target/release/bundle/nsis/*.exe" -ErrorAction SilentlyContinue | Copy-Item -Destination dist-win/
+          Get-ChildItem "src-tauri/target/release/bundle/msi/*.msi" -ErrorAction SilentlyContinue | Copy-Item -Destination dist-win/
+          Get-ChildItem dist-win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xiaban-muyu-windows-x64
+          path: dist-win/*
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Build Tauri v2 (macOS Apple Silicon)
+        run: npx --yes @tauri-apps/cli@2 build --bundles app
+      - name: Collect macOS artifacts
+        run: |
+          mkdir -p dist-mac
+          hdiutil create -volname "下班木鱼" -srcfolder "src-tauri/target/release/bundle/macos/下班木鱼.app" -ov -format UDZO "dist-mac/下班木鱼_0.1.0_macOS_AppleSilicon.dmg"
+          ls -la dist-mac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xiaban-muyu-macos-arm64
+          path: dist-mac/*
+
+  release:
+    needs: [build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/xiaban-muyu-windows-x64/*
+            artifacts/xiaban-muyu-macos-arm64/*

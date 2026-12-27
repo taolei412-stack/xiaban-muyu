@@ -1,0 +1,650 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>下班木鱼</title>
+<style>
+*{box-sizing:border-box;margin:0;user-select:none}
+html,body{height:100%;overflow:hidden;background:transparent;color:#6b3b2a;font-family:"Yuanti SC","YouYuan","PingFang SC","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+svg{overflow:visible}
+svg .o{stroke:#6b3b2a;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+svg .o2{stroke:#6b3b2a;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+svg .o3{stroke:#6b3b2a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+button{font:inherit;font-size:13px;font-weight:700;color:inherit;cursor:pointer;border:2.5px solid #6b3b2a;border-radius:20px;padding:4px 12px;background:#fffaf0;box-shadow:0 3px 0 #6b3b2a;position:relative;transition:transform 170ms cubic-bezier(.34,1.56,.64,1),box-shadow 170ms cubic-bezier(.34,1.56,.64,1),background-color 140ms ease,filter 140ms ease}
+button:hover{transform:translateY(-3px) scale(1.07);background:#ffe89e;box-shadow:0 5.5px 0 #6b3b2a;filter:brightness(1.02)}
+button:active{transform:translateY(3px) scale(.93);box-shadow:0 0 0 #6b3b2a;transition-duration:75ms}
+.btn-rip{position:fixed;pointer-events:none;z-index:20;width:14px;height:14px;border-radius:50%;border:2.5px solid #ff8fab;background:#ffd45c55}
+.xhs-btn{background:#ffe6ec;color:#c92a49;font-size:12px;padding:5px 10px}
+.xhs-btn:hover{background:#ffccd9}
+.form-row{display:flex;gap:8px}.form-row button{flex:1}
+#widget{width:300px;height:440px;position:relative;transform-origin:0 0}
+.card{position:absolute;top:22px;left:16px;right:16px;height:128px;border:3px solid #6b3b2a;border-radius:30px;padding:10px 14px;text-align:center;background:linear-gradient(160deg,#fffffff2,#ffe3eacc);box-shadow:inset 0 0 0 3px #fff,0 5px 0 #6b3b2a33;cursor:grab;transition:transform 180ms cubic-bezier(.34,1.56,.64,1),filter 180ms ease}
+.card:hover{transform:translateY(-2px) scale(1.015);filter:drop-shadow(0 5px 10px #ff8fab44)}
+.card:active{cursor:grabbing;transform:scale(.99)}
+.card:before,.card:after{content:"";position:absolute;top:-14px;left:34px;width:26px;height:26px;background:#ffd9e2;border:3px solid #6b3b2a;border-width:3px 0 0 3px;border-radius:8px 4px;transform:rotate(45deg)}
+.card:after{left:auto;right:34px}
+#today{font-size:34px;font-weight:900;color:#f0812b;font-variant-numeric:tabular-nums;line-height:1.2}
+small{display:block;font-size:11px;font-weight:700}
+.track{height:10px;margin:3px 6px 4px;border:2px solid #6b3b2a;border-radius:9px;background:#fff}
+#prog{height:100%;border-radius:9px;background:linear-gradient(90deg,#ffd45c,#ff8fab);position:relative;transition:width 240ms cubic-bezier(.23,1,.32,1)}
+#prog:after{content:"🐾";position:absolute;right:-9px;top:-6px;font-size:12px}
+#monk{position:absolute;bottom:36px;left:14px;width:272px;cursor:pointer;transition:transform 190ms cubic-bezier(.34,1.56,.64,1),filter 190ms ease}
+#monk:hover{transform:translateY(-3px) scale(1.035);filter:drop-shadow(0 6px 10px #ffb34755)}
+#monk:active{transform:scale(.96);transition-duration:80ms}
+.bar button{padding:3px 6px;font-size:12px}
+.bar{position:absolute;bottom:6px;width:100%;display:flex;gap:4px;justify-content:center;opacity:0;transform:translateY(10px) scale(.95);pointer-events:none;transition:opacity 200ms ease,transform 220ms cubic-bezier(.34,1.56,.64,1)}
+#widget:hover .bar,#widget.hovering .bar,#widget:focus-within .bar{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:8;font-weight:900;white-space:nowrap}
+.coin{background:#ffd45c;border:2.5px solid #6b3b2a;border-radius:20px;padding:1px 9px;font-size:13px}
+form{position:absolute;inset:14px;z-index:5;background:#fff6ee;border:3px solid #6b3b2a;border-radius:30px;padding:20px;display:grid;gap:10px;align-content:center;font-weight:700}
+label{display:flex;justify-content:space-between;align-items:center}input:not([type=checkbox]){width:112px;font:inherit;border:2px solid #6b3b2a;border-radius:10px;padding:3px 7px}
+#party{position:fixed;inset:0;overflow:hidden}
+#rays{position:absolute;inset:-60%;background:repeating-conic-gradient(#ffd6e3b0 0 10deg,#fff3c4b0 0 20deg);animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#x{position:absolute;right:20px;top:18px;z-index:9;font-size:26px;width:50px;height:50px;padding:0}
+#x:hover{transform:translateY(-2.5px) scale(1.08) rotate(90deg);background:#ffe3ea;box-shadow:0 5.5px 0 #6b3b2a}
+#x:active{transform:translateY(2.5px) scale(.92) rotate(90deg);box-shadow:none}
+#crew{position:absolute;inset:0}
+#off{position:absolute;left:50%;transform:translateX(-50%);bottom:4vh;z-index:9;font-size:20px;padding:9px 28px;white-space:nowrap;background:#ffd45c}
+#off:hover{transform:translateX(-50%) translateY(-3px) scale(1.05);background:#ffe17a;box-shadow:0 6px 0 #6b3b2a}
+#off:active{transform:translateX(-50%) translateY(3px) scale(.94);box-shadow:none}
+.d{position:absolute;bottom:16vh;left:34vw;width:32vw;height:76vh;display:flex;flex-direction:column;align-items:center;transition:transform .9s cubic-bezier(.2,1.6,.4,1)}
+.d b{font-size:min(12.5vw,17vh);line-height:1.12;color:#ff5c8a;-webkit-text-stroke:10px #fff;paint-order:stroke;filter:drop-shadow(0 6px 0 #6b3b2a);animation:pop .42s cubic-bezier(.45,.05,.55,.95) infinite alternate}
+.d svg{flex:1;min-height:0;width:100%}
+@keyframes pop{from{transform:rotate(-7deg) scale(.98)}to{transform:rotate(7deg) scale(1.1)}}
+</style>
+<div id="widget">
+ <div class="card"><small id="state"></small><div id="today">¥0.00</div><div class="track"><div id="prog"></div></div><small id="month"></small></div>
+ <svg id="monk" viewBox="0 0 270 240">
+  <defs>
+   <radialGradient id="gW" cx=".38" cy=".28" r=".78"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#fffaf3"/><stop offset="1" stop-color="#edd5c4"/></radialGradient>
+   <radialGradient id="gW2" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff5eb"/><stop offset="1" stop-color="#e3c5b0"/></radialGradient>
+   <radialGradient id="gO" cx=".35" cy=".28" r=".78"><stop offset="0" stop-color="#ffda96"/><stop offset=".58" stop-color="#ffa947"/><stop offset="1" stop-color="#e57d24"/></radialGradient>
+   <radialGradient id="gG" cx=".35" cy=".26" r=".8"><stop offset="0" stop-color="#fff9cc"/><stop offset=".48" stop-color="#ffd94e"/><stop offset="1" stop-color="#e29412"/></radialGradient>
+   <linearGradient id="gG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b5"/><stop offset=".5" stop-color="#ffd342"/><stop offset="1" stop-color="#d88610"/></linearGradient>
+   <radialGradient id="gRed" cx=".38" cy=".25" r=".82"><stop offset="0" stop-color="#ff7a8a"/><stop offset=".58" stop-color="#ea3d4f"/><stop offset="1" stop-color="#ba1e32"/></radialGradient>
+   <radialGradient id="gSkin" cx=".38" cy=".28" r=".78"><stop offset="0" stop-color="#ffecdc"/><stop offset=".65" stop-color="#ffd6b8"/><stop offset="1" stop-color="#f2b995"/></radialGradient>
+   <radialGradient id="gRobe" cx=".38" cy=".28" r=".8"><stop offset="0" stop-color="#ffc163"/><stop offset=".6" stop-color="#f7952d"/><stop offset="1" stop-color="#dc6e18"/></radialGradient>
+   <radialGradient id="gWood" cx=".36" cy=".26" r=".8"><stop offset="0" stop-color="#e89a5c"/><stop offset=".58" stop-color="#c66e38"/><stop offset="1" stop-color="#8c421c"/></radialGradient>
+   <radialGradient id="gPink" cx=".4" cy=".26" r=".8"><stop offset="0" stop-color="#ffb8cc"/><stop offset=".6" stop-color="#ff88a8"/><stop offset="1" stop-color="#e86488"/></radialGradient>
+   <radialGradient id="gHam" cx=".38" cy=".28" r=".78"><stop offset="0" stop-color="#ffe09e"/><stop offset=".58" stop-color="#f8b256"/><stop offset="1" stop-color="#de852c"/></radialGradient>
+   <radialGradient id="gHamD" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ecaa5b"/><stop offset="1" stop-color="#c97728"/></radialGradient>
+   <radialGradient id="gHamB" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#fffef9"/><stop offset=".7" stop-color="#fff4e2"/><stop offset="1" stop-color="#f0d9be"/></radialGradient>
+   <linearGradient id="gMint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8f0e4"/><stop offset=".55" stop-color="#69cebd"/><stop offset="1" stop-color="#48b09e"/></linearGradient>
+   <linearGradient id="gTray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb4cb"/><stop offset="1" stop-color="#f27fa2"/></linearGradient>
+   <linearGradient id="gEye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c130a"/><stop offset=".7" stop-color="#4e2315"/><stop offset="1" stop-color="#7c3e22"/></linearGradient>
+   <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4f0ff"/><stop offset="1" stop-color="#66bfff"/></linearGradient>
+   <linearGradient id="gShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".75"/><stop offset=".55" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <clipPath id="catHeadClip"><path d="M72 86C71 52 96 34 132 34C168 34 193 52 192 86C191 116 168 130 132 130C96 130 73 116 72 86Z"/></clipPath>
+   <clipPath id="catBodyClip"><path d="M82 200C74 170 84 128 132 127C180 128 190 170 182 200Q132 212 82 200Z"/></clipPath>
+   <clipPath id="kobanClip"><ellipse cx="132" cy="180" rx="23" ry="28"/></clipPath>
+   <clipPath id="pawClip"><path d="M-17 2C-18-11-10-17 0-17C10-17 18-11 17 2C16 12 10 16 0 15C-10 16-16 12-17 2Z"/></clipPath>
+   <clipPath id="armClip"><path id="armClipP" d="M166 138Q186 133 192 115L217 116Q215 162 170 176Z"/></clipPath>
+   <clipPath id="hamBodyClip"><path d="M80 157C80 128 110 121 139 126C153 114 186 116 196 139C205 151 206 167 190 175C174 182 152 180 132 180C106 181 80 175 80 157Z"/></clipPath>
+  </defs>
+  <ellipse cx="135" cy="229" rx="122" ry="10.5" fill="#6b3b2a" opacity=".13"/>
+  <g id="w0">
+   <path class="o" fill="url(#gPink)" d="M44 196Q130 176 216 196Q244 214 216 226Q130 240 44 226Q16 214 44 196Z"/>
+   <path d="M64 202Q130 190 196 202" fill="none" stroke="#ffdbe6" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+   <g id="mb">
+    <path class="o" fill="url(#gRobe)" d="M75 214Q70 138 130 134Q190 138 185 214Q130 228 75 214Z"/>
+    <path class="o" fill="#e6642b" d="M97 141L151 219L121 221L84 160Z"/>
+    <path d="M104 152L139 213" fill="none" stroke="#ff955e" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <g class="o3" fill="#8b5537"><circle cx="103" cy="147" r="7"/><circle cx="114" cy="155" r="7"/><circle cx="127" cy="159" r="7"/><circle cx="140" cy="156" r="7"/><circle cx="152" cy="148" r="7"/></g>
+    <g fill="#fff" opacity=".45"><circle cx="101" cy="145" r="2"/><circle cx="112" cy="153" r="2"/><circle cx="125" cy="157" r="2"/><circle cx="138" cy="154" r="2"/><circle cx="150" cy="146" r="2"/></g>
+   </g>
+   <g id="mh">
+    <g class="o" fill="url(#gSkin)"><circle cx="62" cy="96" r="13"/><circle cx="192" cy="96" r="13"/><ellipse cx="127" cy="84" rx="66" ry="60"/></g>
+    <path d="M60 92q-4 4 0 8M194 92q4 4 0 8" fill="none" stroke="#d89b78" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="101" cy="43" rx="20" ry="8.5" fill="#fff" opacity=".62" transform="rotate(-24 101 43)"/>
+    <g fill="#c98766"><circle cx="117" cy="42" r="3"/><circle cx="130" cy="40" r="3"/><circle cx="143" cy="43" r="3"/></g>
+    <g fill="#ff8fab" opacity=".58"><ellipse cx="85" cy="110" rx="13" ry="7.5"/><ellipse cx="169" cy="110" rx="13" ry="7.5"/></g>
+    <g id="open"><ellipse cx="102" cy="93" rx="9" ry="12" fill="url(#gEye)"/><ellipse cx="152" cy="93" rx="9" ry="12" fill="url(#gEye)"/><g fill="#fff"><circle cx="105" cy="88" r="4"/><circle cx="155" cy="88" r="4"/><circle cx="99" cy="99" r="2"/><circle cx="149" cy="99" r="2"/></g></g>
+    <path id="shut" class="o" fill="none" d="M91 94q11 10 22 0M141 94q11 10 22 0"/>
+    <path class="o2" fill="none" d="M116 111q5 8 11 0q6 8 11 0"/>
+   </g>
+   <g id="cat">
+    <path id="tailO" fill="none" stroke="#6b3b2a" stroke-width="15" stroke-linecap="round" d="M22 212q-24-8-12-32"/>
+    <path id="tailI" fill="none" stroke="#f59e48" stroke-width="9" stroke-linecap="round" d="M22 212q-24-8-12-32"/>
+    <g id="catBody">
+     <path class="o" fill="url(#gO)" d="M18 222Q14 187 48 187Q84 189 82 222Z"/>
+     <path d="M28 193q4 5 2 11M37 190q3 6 1 11" fill="none" stroke="#d46e1c" stroke-width="3" stroke-linecap="round"/>
+     <path class="o" fill="url(#gO)" d="M44 190L47 166L62 180L77 168L82 192Q84 212 63 213Q42 212 44 190Z"/>
+     <path d="M49 183L51 173L58 180ZM75 182L74 174L68 180Z" fill="#ff9ebb"/>
+     <ellipse cx="51" cy="201" rx="4.5" ry="2.6" fill="#ff8fab" opacity=".6"/><ellipse cx="75" cy="201" rx="4.5" ry="2.6" fill="#ff8fab" opacity=".6"/>
+     <path class="o2" fill="none" d="M51 195q4 4 8 0M68 195q4 4 8 0M59 202q3 3 4 0q2 3 5 0"/>
+    </g>
+   </g>
+   <g id="fish">
+    <ellipse class="o" fill="url(#gWood)" cx="214" cy="192" rx="42" ry="33"/>
+    <path d="M186 199q28 16 58-3" fill="none" stroke="#5c2d1b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M186 199q28 16 58-3" fill="none" stroke="#3c1b10" stroke-width="4" stroke-linecap="round"/>
+    <path d="M196 184q8-5 15 0M214 186q7-4 13 0" fill="none" stroke="#a65226" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="199" cy="171" rx="14" ry="6.5" fill="#fff" opacity=".36" transform="rotate(-22 199 171)"/>
+    <circle cx="232" cy="178" r="5" fill="#5c2d1b"/><circle cx="233.5" cy="176.5" r="1.5" fill="#fff" opacity=".5"/>
+   </g>
+   <g id="arm">
+    <g id="stick"><path d="M-4 0H40" stroke="#6b3b2a" stroke-width="9.5" stroke-linecap="round"/><path d="M-2 0H38" stroke="#b56c3b" stroke-width="4" stroke-linecap="round"/><ellipse class="o" fill="url(#gWood)" cx="44" cy="0" rx="12" ry="15"/><ellipse cx="41" cy="-5" rx="4" ry="5.5" fill="#fff" opacity=".28" transform="rotate(-15 41 -5)"/></g>
+    <path id="slv" class="o" fill="url(#gRobe)"/><circle id="palm" class="o" fill="url(#gSkin)" r="11"/>
+   </g>
+   <path class="o" fill="url(#gRobe)" d="M100 146Q68 164 80 196Q100 206 124 186L112 170"/>
+   <path class="o" fill="url(#gSkin)" d="M112 180Q108 156 122 144Q132 148 129 176Q122 188 112 180Z"/>
+  </g>
+  <g id="w1">
+   <g class="o2" fill="url(#gG)">
+    <ellipse cx="29" cy="226" rx="18" ry="6"/><ellipse cx="29" cy="218" rx="18" ry="6"/><ellipse cx="33" cy="210" rx="18" ry="6"/>
+    <ellipse cx="239" cy="226" rx="18" ry="6"/><ellipse cx="235" cy="218" rx="18" ry="6"/>
+    <ellipse cx="235" cy="206" rx="7.5" ry="4.5" fill="url(#gG)"/>
+    <path d="M220 207Q235 215 250 207Q248 218 235 218Q222 218 220 207Z" fill="url(#gG2)"/>
+   </g>
+   <g fill="#fff" opacity=".6"><ellipse cx="27" cy="208.5" rx="6" ry="1.8"/><ellipse cx="233" cy="204.5" rx="3" ry="1.2"/></g>
+   <path class="o" fill="#9a2b34" d="M50 209H214L208 233H190L184 224H80L74 233H56Z"/>
+   <path d="M58 214H206" stroke="#c8434e" stroke-width="4" stroke-linecap="round"/>
+   <path d="M62 219H202" stroke="#ffd45c" stroke-width="2.6" stroke-linecap="round"/>
+   <path class="o" fill="url(#gRed)" d="M54 193Q132 176 210 193Q226 204 210 214Q132 225 54 214Q38 204 54 193Z"/>
+   <path d="M66 198Q132 186 198 198" fill="none" stroke="#ff9aa6" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+   <path d="M68 201Q132 190 196 201" fill="none" stroke="#ffd45c" stroke-width="2.6" stroke-dasharray="2.5 8.5" stroke-linecap="round"/>
+   <g id="tasL" class="o2" fill="url(#gG)"><path d="M50 207l-8 23q8 4 16 0Z"/><path d="M47 218v11M53 218v11" stroke="#b8720c" stroke-width="1.6"/><circle cx="50" cy="207" r="5.5"/></g>
+   <g id="tasR" class="o2" fill="url(#gG)"><path d="M214 207l-8 23q8 4 16 0Z"/><path d="M211 218v11M217 218v11" stroke="#b8720c" stroke-width="1.6"/><circle cx="214" cy="207" r="5.5"/></g>
+   <g id="ctail">
+    <path id="ctailO" fill="none" stroke="#6b3b2a" stroke-width="21" stroke-linecap="round" d="M86 192C50 198 40 172 52 148"/>
+    <path id="ctailI" fill="none" stroke="url(#gO)" stroke-width="13.5" stroke-linecap="round" d="M86 192C50 198 40 172 52 148"/>
+    <path id="ctailTip" fill="none" stroke="#fff9f0" stroke-width="8" stroke-linecap="round" d="M49 156C49 152 50 149 52 147" opacity=".85"/>
+   </g>
+   <g id="cbody">
+    <g id="carm">
+     <path id="armFill" fill="url(#gW)" d="M166 138Q186 133 192 115L217 116Q215 162 170 176Z"/>
+     <g clip-path="url(#armClip)">
+      <ellipse cx="215" cy="144" rx="9" ry="13" fill="url(#gO)" opacity=".88"/>
+     </g>
+     <path id="armOut" class="o" fill="none" d="M168 138Q186 133 192 115M217 116Q215 162 170 176"/>
+     <g id="cpaw" transform="translate(205 105)">
+      <path fill="url(#gW)" d="M-17 2C-18-11-10-17 0-17C10-17 18-11 17 2C16 12 10 16 0 15C-10 16-16 12-17 2Z"/>
+      <g clip-path="url(#pawClip)">
+       <path id="pawBack" d="M-20-9Q0-1 20-9V-20H-20Z" fill="#e9cebc" opacity="0"/>
+       <g id="pads" fill="#ff9ebb">
+        <path d="M-6.5 4.5C-7.2 0.8-3.2-1 0 .8C3.2-1 7.2 0.8 6.5 4.5C6 8.5 3.2 10.5 0 10.5C-3.2 10.5-6 8.5-6.5 4.5Z"/>
+        <ellipse cx="-7.5" cy="-4.2" rx="2.7" ry="3.4" transform="rotate(-14 -7.5 -4.2)"/>
+        <ellipse cx="0" cy="-6.4" rx="2.8" ry="3.6"/>
+        <ellipse cx="7.5" cy="-4.2" rx="2.7" ry="3.4" transform="rotate(14 7.5 -4.2)"/>
+       </g>
+      </g>
+      <path class="o" fill="none" d="M-13 10C-16 7-17 4-17 2C-18-11-10-17 0-17C10-17 18-11 17 2C17 5 15 9 12 11"/>
+     </g>
+    </g>
+    <path fill="url(#gW)" d="M82 200C74 170 84 128 132 127C180 128 190 170 182 200Q132 212 82 200Z"/>
+    <g clip-path="url(#catBodyClip)">
+     <ellipse cx="81" cy="166" rx="14" ry="18" fill="url(#gO)" opacity=".85"/>
+     <ellipse cx="132" cy="202" rx="48" ry="13" fill="#e8cdbc" opacity=".36"/>
+     <ellipse cx="144" cy="166" rx="20" ry="24" fill="#fff" opacity=".45"/>
+    </g>
+    <path class="o" fill="none" d="M82 200C74 170 84 128 132 127C180 128 190 170 182 200Q132 212 82 200Z"/>
+    <g class="o" fill="url(#gW)">
+     <ellipse cx="97" cy="201" rx="16.5" ry="10.5"/><ellipse cx="167" cy="201" rx="16.5" ry="10.5"/>
+    </g>
+    <path class="o2" fill="none" d="M92 203v5.5M101 203v5.5M163 203v5.5M172 203v5.5"/>
+    <g id="koban">
+     <ellipse class="o" fill="url(#gG)" cx="132" cy="180" rx="25" ry="30"/>
+     <ellipse cx="132" cy="180" rx="19" ry="24" fill="none" stroke="#c88210" stroke-width="2"/>
+     <g clip-path="url(#kobanClip)"><rect id="kobanShine" x="86" y="146" width="22" height="72" fill="url(#gShine)" transform="rotate(22 132 180)"/></g>
+     <g font-size="17.5" font-weight="900" fill="#82440d" text-anchor="middle"><text x="132" y="175">招</text><text x="132" y="196">财</text></g>
+    </g>
+    <g id="lpaw">
+     <path fill="url(#gW)" d="M84 156C100 155 117 160 120 170C122 179 113 187 100 185C89 183 82 176 81 165Z"/>
+     <path class="o" fill="none" d="M94 156C107 158 118 163 120 170C122 179 113 187 100 185C92 184 86 180 84 175"/>
+     <path class="o3" fill="none" d="M112 169l4.5 2M110 175.5l4.5 2"/>
+    </g>
+    <path class="o" fill="url(#gRed)" d="M85 123Q132 142 179 123L181 134Q132 153 83 134Z"/>
+    <path d="M95 130Q132 144 169 130" fill="none" stroke="#ff9aa6" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <g id="ch">
+     <g id="earL">
+      <path class="o" fill="url(#gW)" d="M78 65C74 47 77 28 86 26C95 24 108 35 115 43Z"/>
+      <path d="M83 57C81 46 82 36 87 35C93 34 101 41 106 46Z" fill="#ff8f7a"/>
+     </g>
+     <g id="earR">
+      <path class="o" fill="url(#gW)" d="M186 65C190 47 187 28 178 26C169 24 156 35 149 43Z"/>
+      <path d="M181 57C183 46 182 36 177 35C171 34 163 41 158 46Z" fill="#ff8f7a"/>
+     </g>
+     <path fill="url(#gW)" d="M72 86C71 52 96 34 132 34C168 34 193 52 192 86C191 116 168 130 132 130C96 130 73 116 72 86Z"/>
+     <g clip-path="url(#catHeadClip)">
+      <path d="M122 33v13M132 32v15M142 33v13" fill="none" stroke="#ffad42" stroke-width="4.6" stroke-linecap="round"/>
+      <path fill="url(#gO)" d="M150 28Q182 30 195 58Q193 76 175 72Q156 66 150 28Z" opacity=".9"/>
+      <ellipse cx="132" cy="127" rx="48" ry="9" fill="#e8cdbc" opacity=".35"/>
+     </g>
+     <path class="o" fill="none" d="M72 86C71 52 96 34 132 34C168 34 193 52 192 86C191 116 168 130 132 130C96 130 73 116 72 86Z"/>
+     <g fill="#ff8fab" opacity=".52"><ellipse cx="90" cy="98" rx="11.5" ry="6.5"/><ellipse cx="174" cy="98" rx="11.5" ry="6.5"/></g>
+     <g id="copen">
+      <ellipse cx="107" cy="84" rx="8.4" ry="9.8" fill="url(#gEye)"/><ellipse cx="157" cy="84" rx="8.4" ry="9.8" fill="url(#gEye)"/>
+      <path d="M98 78q9-7.5 18 0M148 78q9-7.5 18 0" fill="none" stroke="#6b3b2a" stroke-width="2.4" stroke-linecap="round"/>
+      <g fill="#fff"><circle cx="110" cy="80" r="3.6"/><circle cx="160" cy="80" r="3.6"/><circle cx="104" cy="88.5" r="1.7"/><circle cx="154" cy="88.5" r="1.7"/></g>
+     </g>
+     <g id="cshut">
+      <path class="o" fill="none" d="M97 86q10-10.5 20 0M147 86q10-10.5 20 0"/>
+     </g>
+     <path d="M128 93Q132 90.5 136 93Q134 97 132 98Q130 97 128 93Z" fill="#ff9848"/><circle cx="130.8" cy="93.2" r="1" fill="#fff" opacity=".75"/>
+     <path class="o2" fill="none" d="M122 101q5 6 10-1q5 6.5 10 1"/>
+     <g id="cwhis" class="o2" fill="none">
+      <path d="M67 91q8 0 15 2.5M69 102q7-1.5 14-3M197 91q-8 0-15 2.5M195 102q-7-1.5-14-3"/>
+     </g>
+    </g>
+    <g id="bell">
+     <circle class="o" fill="url(#gG)" cx="132" cy="144" r="11.5"/>
+     <ellipse cx="128" cy="139.5" rx="4" ry="2.6" fill="#fff" opacity=".68" transform="rotate(-28 128 139.5)"/>
+     <path class="o2" fill="none" d="M122 143q10 3.5 20 0M132 148.5v5.5"/>
+     <circle cx="132" cy="148" r="2.6" fill="#6b3b2a"/>
+    </g>
+   </g>
+   <g id="cspark" fill="#ffd45c" stroke="#d48210" stroke-width="1.2">
+    <path id="sp1" d="M236 98l3-9 3 9 9 3-9 3-3 9-3-9-9-3Z"/>
+    <path id="sp2" d="M62 138l2-6 2 6 6 2-6 2-2 6-2-6-6-2Z"/>
+   </g>
+  </g>
+  <g id="w2">
+   <path d="M14 206V94Q14 10 135 10T256 94V206" fill="#fff7eecc" stroke="#b98ad0" stroke-width="6.5"/>
+   <path d="M42 206V44M73 206V22M104 206V13M135 206V10M166 206V13M197 206V22M228 206V44M14 102H256" fill="none" stroke="#b98ad055" stroke-width="2.6"/>
+   <circle cx="135" cy="4" r="8.5" fill="none" stroke="#b98ad0" stroke-width="4.5"/>
+   <g opacity=".55">
+    <path d="M74 206L130 112L186 206" fill="none" stroke="#a67c58" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M74 206L130 112L186 206" fill="none" stroke="#f2cfa2" stroke-width="5.5" stroke-linejoin="round"/>
+   </g>
+   <circle cx="130" cy="112" r="84" fill="#d9f6f0" opacity=".28"/>
+   <g id="wheel" fill="none">
+    <circle cx="130" cy="112" r="84" stroke="#6b3b2a" stroke-width="19"/>
+    <circle cx="130" cy="112" r="84" stroke="url(#gMint)" stroke-width="13.5"/>
+    <circle cx="130" cy="112" r="84" stroke="#ffffff" stroke-width="11.5" stroke-dasharray="3.5 14.09" opacity=".88"/>
+    <circle cx="130" cy="112" r="76.5" stroke="#459d8d" stroke-width="2" opacity=".4"/>
+    <path d="M130 34V190M52 112H208M75 57L185 167M185 57L75 167" stroke="#b2ece1" stroke-width="3.8" stroke-linecap="round"/>
+    <g fill="#55b9a8" opacity=".55"><circle cx="130" cy="98" r="3.2"/><circle cx="144" cy="112" r="3.2"/><circle cx="130" cy="126" r="3.2"/><circle cx="116" cy="112" r="3.2"/></g>
+   </g>
+   <circle class="o" fill="url(#gMint)" cx="130" cy="112" r="9"/><circle cx="128" cy="109.5" r="2.5" fill="#fff" opacity=".7"/>
+   <g id="hspeed" fill="none" stroke="#7fd8c9" stroke-linecap="round" opacity="0">
+    <path d="M68 158A74 74 0 0 0 94 179" stroke-width="3.2" stroke-dasharray="14 8"/>
+    <path d="M58 140A77 77 0 0 0 78 168" stroke-width="2.4" stroke-dasharray="10 10" stroke="#ffd45c"/>
+   </g>
+   <g id="bottle">
+    <rect class="o2" x="227" y="58" width="24" height="56" rx="11" fill="#effaff"/>
+    <path id="wSurf" d="M230 79Q239 76 248 79V105Q248 111 239 111Q230 111 230 105Z" fill="url(#gWater)"/>
+    <circle id="wbub" cx="236" cy="96" r="2.5" fill="#fff" opacity=".65"/>
+    <path d="M233 65v32" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+    <rect class="o2" x="230" y="112" width="18" height="10" rx="3.5" fill="url(#gPink)"/>
+    <path d="M239 124v9l-13 8" fill="none" stroke="#6b3b2a" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M239 124v9l-13 8" fill="none" stroke="#b6c0d4" stroke-width="3" stroke-linecap="round"/>
+   </g>
+   <g id="hdust" fill="#fffaf0" stroke="#e2c9ad" stroke-width="1.5" opacity="0">
+    <circle id="du0" cx="92" cy="172" r="4.5"/><circle id="du1" cx="84" cy="165" r="3.4"/><circle id="du2" cx="78" cy="157" r="2.4"/>
+   </g>
+   <g id="ham">
+    <g id="htail">
+     <circle class="o" fill="url(#gHamB)" cx="79" cy="157" r="8.5"/>
+     <circle cx="77" cy="154" r="3" fill="#fff" opacity=".7"/>
+    </g>
+    <g id="hlegB" transform="translate(120 173)">
+     <path fill="url(#gHamB)" d="M-8-4C-9 6-7 15 0 16C7 15 9 6 8-4Z"/>
+     <ellipse cx="0" cy="13.2" rx="4.2" ry="2.1" fill="#ffb8a8"/>
+     <path class="o" fill="none" d="M-8-2C-9 6-7 15 0 16C7 15 9 6 8-2"/>
+    </g>
+    <g id="hlegF" transform="translate(162 173)">
+     <path fill="url(#gHamB)" d="M-7.5-4C-8.5 6-6.5 15 0 16C6.5 15 8.5 6 7.5-4Z"/>
+     <ellipse cx="0" cy="13.2" rx="4" ry="2.1" fill="#ffb8a8"/>
+     <path class="o" fill="none" d="M-7.5-2C-8.5 6-6.5 15 0 16C6.5 15 8.5 6 7.5-2"/>
+    </g>
+    <g id="hearF">
+     <ellipse class="o" fill="url(#gHamD)" cx="154" cy="122" rx="9.5" ry="10.5" transform="rotate(-14 154 122)"/>
+    </g>
+    <path fill="url(#gHam)" d="M80 157C80 128 110 121 139 126C153 114 186 116 196 139C205 151 206 167 190 175C174 182 152 180 132 180C106 181 80 175 80 157Z"/>
+    <g clip-path="url(#hamBodyClip)">
+     <path d="M90 132Q124 122 156 125Q172 120 182 127" fill="none" stroke="#c86d20" stroke-width="8" stroke-linecap="round" opacity=".42"/>
+     <path d="M95 138Q126 129 148 135" fill="none" stroke="#ffecc4" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+     <path fill="url(#gHamB)" d="M92 178Q114 158 148 162Q166 148 188 152Q207 156 202 169Q196 177 184 180Q158 184 92 178Z"/>
+     <ellipse cx="182" cy="164" rx="14" ry="10" fill="#fff9ef" opacity=".75"/>
+     <ellipse cx="136" cy="179" rx="44" ry="7" fill="#d9a476" opacity=".32"/>
+    </g>
+    <path class="o" fill="none" d="M80 157C80 128 110 121 139 126C153 114 186 116 196 139C205 151 206 167 190 175C174 182 152 180 132 180C106 181 80 175 80 157Z"/>
+    <g id="hearN">
+     <ellipse class="o" fill="url(#gHam)" cx="164" cy="123" rx="11.5" ry="12.5" transform="rotate(-12 164 123)"/>
+     <ellipse cx="165" cy="124" rx="5.8" ry="6.8" fill="url(#gPink)" transform="rotate(-12 165 124)"/>
+    </g>
+    <g id="hopen">
+     <ellipse cx="180" cy="144" rx="7.2" ry="8.4" fill="url(#gEye)"/>
+     <circle cx="182.5" cy="141" r="3.1" fill="#fff"/><circle cx="177.8" cy="147.8" r="1.4" fill="#fff"/>
+     <path id="hbrow" d="M172 133q7-3 14 2" fill="none" stroke="#6b3b2a" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+    </g>
+    <path id="hshut" class="o2" fill="none" d="M172 145q8 7 15 0"/>
+    <g id="hcheek">
+     <ellipse cx="177" cy="160" rx="11.5" ry="7" fill="#ff8fab" opacity=".62"/>
+     <ellipse cx="174" cy="158" rx="3.5" ry="1.8" fill="#fff" opacity=".5"/>
+    </g>
+    <ellipse cx="201" cy="151" rx="4.2" ry="3.2" fill="#ff6f91"/><circle cx="200" cy="150" r="1.1" fill="#fff" opacity=".8"/>
+    <path class="o3" fill="none" d="M199 158q-4 5-9 2q-3 3-6 1"/>
+    <g id="hwhis" stroke="#6b3b2a" stroke-width="1.8" stroke-linecap="round" opacity=".8">
+     <path d="M196 154l12-3M195 159l12 2"/>
+    </g>
+    <path id="hsweat" d="M135 103q-4 7 0 10q4-3 0-10Z" fill="#7fd0ff" stroke="#4292cc" stroke-width="1.5" opacity="0"/>
+   </g>
+   <path class="o" fill="url(#gTray)" d="M8 204H262L252 234H18Z"/>
+   <path d="M16 209H254" stroke="#ffd2e0" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+   <path d="M14 204q8-12 17-1q9-11 18 0q8-9 16 1M178 204q8-11 17 0q7-9 15 0" fill="#f7da9a" stroke="#c9954c" stroke-width="2.4" stroke-linejoin="round"/>
+   <path class="o2" fill="url(#gMint)" d="M213 191H253Q250 207 233 207T213 191Z"/>
+   <g class="o3" fill="#6f4d3b">
+    <ellipse cx="224" cy="188" rx="4.8" ry="7" transform="rotate(-14 224 188)"/>
+    <ellipse cx="234" cy="185" rx="4.8" ry="7"/>
+    <ellipse cx="243" cy="188" rx="4.8" ry="7" transform="rotate(15 243 188)"/>
+   </g>
+   <g stroke="#f5e6cf" stroke-width="1.4" stroke-linecap="round"><path d="M223 184l2 8M234 181v8M244 184l-2 8"/></g>
+   <rect class="o2" x="84" y="211" width="102" height="18" rx="9" fill="#fffaf0"/>
+   <text x="135" y="224.5" font-size="11.5" font-weight="900" text-anchor="middle" fill="#6b3b2a">仓鼠打工中</text>
+  </g>
+  <text id="zz" x="195" y="58" font-size="25" font-weight="900" fill="#8aa4ff">z Z</text>
+  <g id="pow" fill="none" stroke="#ffb300" stroke-width="4.5" stroke-linecap="round">
+   <path d="M246 154l14-12M252 176h17M225 142l2-16"/>
+   <path d="M238 158q14 8 10 24" stroke="#ffd45c" stroke-width="3" opacity=".8"/>
+  </g>
+ </svg>
+ <div class="bar"><button id="demo">试敲</button><button id="test">试下班</button><button id="skin">换装</button><button id="set">设置</button><button id="snd"></button><button id="quit">退出</button></div>
+ <form id="form" hidden><label>日工资<input name="pay" type="number" min="0" step="0.01" required></label><label>上班<input name="start" type="time" required></label><label>下班<input name="end" type="time" required></label><label>周末也上班<input name="weekend" type="checkbox"></label><label>缩放 <span id="scVal">100%</span><input name="scale" type="range" min="0.65" max="1.45" step="0.05" style="width:112px;accent-color:#f0812b"></label><div class="form-row"><button type="submit">保存</button><button type="button" id="cancelSet">取消</button></div><button type="button" id="xhsBtn" class="xhs-btn">❤️ 小红书主页（感谢支持）</button></form>
+</div>
+<div id="party" hidden><div id="rays"></div><div id="crew"></div><button id="x" aria-label="停止">×</button><button id="next" style="position:absolute;left:20px;top:18px;z-index:9">🔀 换支舞</button><button id="off">💤 下班关机</button></div>
+<script src="sounds.js"></script>
+<script>
+const $=s=>document.querySelector(s),T=window.__TAURI__,R=Math.random,{sin,cos,abs,PI,min,max,sqrt,exp}=Math;
+const call=(c,a)=>T?T.core.invoke(c,a):Promise.resolve([innerWidth/2,innerHeight/2]);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let cfg={pay:500,start:'09:00',end:'18:00',weekend:false},last=null,sec=0,working=false,partying=false,happy=0,crew=[];
+try{Object.assign(cfg,JSON.parse(localStorage.cfg||'{}'))}catch{}
+const at=(d,t)=>new Date(d).setHours(...t.split(':').map(Number),0,0),workday=d=>cfg.weekend||d.getDay()%6!==0,yuan=n=>'¥'+n.toFixed(2);
+function fx(text,x,y,dx,dy,ms,cls=''){const sc=partying?1:wScale,e=document.createElement('span');e.className='fx '+cls;e.textContent=text;document.body.append(e);
+ e.animate([{transform:`translate(${x*sc}px,${y*sc}px) scale(${.35*sc})`},{transform:`translate(${(x+dx*.78)*sc}px,${(y+dy*.45)*sc}px) scale(${1.18*sc})`,offset:.48},{transform:`translate(${(x+dx)*sc}px,${(y+dy)*sc}px) scale(${.62*sc})`,opacity:0}],{duration:ms,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}).onfinish=()=>e.remove()}
+function puff(x,y,r){for(let i=0;i<22;i++){const a=i/22*2*PI;fx(i%3?'☁️':'✨',x,y,cos(a)*r*(.5+R()),sin(a)*r*(.5+R()),800)}}
+let demo=0,extra=0,per=0,t0=0,dancing=false,ac,mode=0,cur=null,step=0,next=0;
+try{mode=+localStorage.mode||0}catch{}
+const knocking=()=>!partying&&(working||Date.now()<demo);
+let bus,rev;const B={};
+function au(){if(!ac){ac=new AudioContext();bus=ac.createDynamicsCompressor();bus.connect(ac.destination);rev=ac.createConvolver();
+ const L=ac.sampleRate*1.6|0,ir=ac.createBuffer(2,L,ac.sampleRate);for(const c of[0,1]){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(R()*2-1)*(1-i/L)**3}
+ rev.buffer=ir;const w=ac.createGain();w.gain.value=.25;rev.connect(w).connect(bus);
+ for(const k in SND)ac.decodeAudioData(Uint8Array.from(atob(SND[k][1]),c=>c.charCodeAt(0)).buffer).then(b=>B[k]=b)}if(ac.state==='suspended')ac.resume();return ac}
+function play(k,m,d,vol,at=0,wet=.3){if(mode==2||au().state!=='running'||!B[k])return;const t=ac.currentTime+at,n=ac.createBufferSource(),g=ac.createGain(),w=ac.createGain();n.buffer=B[k];n.playbackRate.value=2**((m-SND[k][0])/12);g.gain.setValueAtTime(vol,t);g.gain.setValueAtTime(vol,t+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+d);w.gain.value=wet;n.connect(g).connect(bus);g.connect(w).connect(rev);n.start(t);n.stop(t+d)}
+function tone(f,d,{type='sine',vol=.2,at=0,to}={}){if(mode==2||au().state!=='running')return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(bus);o.start(t);o.stop(t+d)}
+function noise(d,vol,at=0,hz=800){if(mode==2||au().state!=='running')return;const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(R()*2-1)*(1-i/a.length)**2;const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='highpass';f.frequency.value=hz;g.gain.value=vol;n.connect(f).connect(g).connect(bus);n.start(ac.currentTime+at)}
+const sfx={
+ ding(){play('g',84,.6,.6)},step(){play('k',76,.25,1);play('k',79,.25,1,.12)},
+ tock(){play('w',55,.7,2.2,0,.6)},
+ coin(){play('g',88,.8,.25,.45);play('g',95,1,.2,.53)},
+ pop(){play('w',72,.25,.8)},
+ meow(){tone(520,.18,{to:920,type:'triangle'});tone(920,.3,{to:430,type:'triangle',at:.17})},
+ magic(){[72,76,79,84,88,91].forEach((m,i)=>play('g',m,1.2,.45,i*.07,.6))},
+ boom(){noise(.5,.3,0,300);play('t',38,1.6,1.8)},
+ boing(){tone(180,.6,{to:950,type:'triangle',vol:.3})}};
+const say=()=>{if(mode==2||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance('下班啦！');u.lang='zh-CN';u.pitch=1.6;u.rate=1.1;speechSynthesis.speak(u)};
+const lead=[76,0,79,81,79,76,74,0,72,74,76,79,76,0,74,0,81,0,84,81,79,0,76,79,81,79,76,74,72,0,72,0],zen=[72,0,76,0,79,0,0,0,81,0,79,0,76,0,0,0,74,0,76,0,72,0,0,0],hz=m=>440*2**((m-69)/12);
+setInterval(()=>{const want=mode==2?null:dancing?'party':mode==0&&knocking()?'zen':null;if(!want&&!dancing){cur=null;return}
+ if(au().state!=='running')return;
+ if(want!==cur){cur=want;step=0;next=ac.currentTime+.05;if(want==='party')t0=performance.now()+50}
+ while(cur&&next<ac.currentTime+.15){const at=max(0,next-ac.currentTime),i=step++;
+  if(cur==='zen'){const m=zen[i%zen.length];if(m)play('k',m,2,.7,at,.8);next+=.4;continue}
+  const c=(i>>3)%4,root=[48,45,41,43][c];
+  if(i%2==0){tone(150,.18,{to:45,vol:.5,at});play('t',45,.35,.9,at,.1)}else noise(.04,.12,at,8000);
+  if(i%4==2){noise(.12,.3,at,1500);[0,c==1?3:4,7].forEach(n=>play('h',root+12+n,.18,.22,at))}
+  play('b',root-12+(i%2)*12,.22,.8,at,0);
+  const q=D[max(0,dn)],m=q.l[i%q.l.length];if(m)play(q.i,m,.3,.6,at,.25);
+  if(i%32==16)say();next+=D[max(0,dn)].s}
+},40);
+let skin=+(localStorage.skin_v2??0),form=0,dn=+(localStorage.dn??-1),wScale=min(1.45,max(.65,+(localStorage.wScale??1)||1));
+function applyScale(s,sync=true){wScale=Math.round(min(1.45,max(.65,s))*100)/100;
+ $('#widget').style.transform=`scale(${wScale})`;
+ const sv=$('#scVal');if(sv)sv.textContent=Math.round(wScale*100)+'%';
+ const fi=$('#form')?.elements?.scale;if(fi)fi.value=wScale;
+ try{localStorage.wScale=wScale}catch{}
+ if(sync&&T&&!partying)call('set_scale',{scale:wScale}).catch(()=>{})}
+const D=[{s:.2,i:'s',l:lead},{s:.23,i:'h',l:[64,0,0,64,67,0,64,0,62,0,59,0,62,0,0,0]},{s:.22,i:'s',l:[79,81,84,0,81,79,76,0,79,81,79,76,74,0,0,0]}];
+const setForm=()=>{form=((skin%3)+3)%3;[0,1,2].forEach(i=>$('#w'+i).style.display=i==form?'':'none')};
+function tick(){setForm();
+ const now=new Date(),s=at(now,cfg.start),e=at(now,cfg.end),w=workday(now),p=w?min(1,max(0,(now-s)/(e-s))):0;
+ let before=0,total=0;
+ for(let i=1,d;(d=new Date(now.getFullYear(),now.getMonth(),i)).getMonth()===now.getMonth();i++)if(workday(d)){total++;if(i<now.getDate())before++}
+ working=w&&now>=s&&now<e;
+ const left=Math.ceil((e-now)/60000);
+ per=cfg.pay*1000/(e-s);if(Date.now()>demo)extra=0;
+ $('#today').textContent=yuan(cfg.pay*p+extra);$('#prog').style.width=p*100+'%';
+ $('#month').textContent=`本月 ${yuan((before+p)*cfg.pay)} / ${yuan(total*cfg.pay)}`;
+ $('#state').textContent=Date.now()<demo?'试敲演示中':!w?'今天周末休息，好好玩':working?`离下班还有 ${left/60|0} 小时 ${left%60} 分`:now<s?cfg.start+' 开敲':'今日已下班';
+ if(w&&last&&last<e&&now>=e)start();
+ last=+now;
+}
+const tf=(id,v)=>{const el=typeof id==='string'?$(id):id;if(el)el.setAttribute('transform',v)};
+const smooth=(cur,tar,rate,dt)=>cur+(tar-cur)*(1-exp(-rate*dt));
+const st={prev:0,mE:0,fHit:0,cHop:0,cE:0,joyE:0,bellA:0,bellV:0,hSpd:0,hPh:0,wAng:0,wSet:0,spark:0};
+function frame(ms){
+ const dt=st.prev?min(.05,max(.001,(ms-st.prev)/1000)):1/60;st.prev=ms;
+ const p=Date.now()%1000/1000,b=sin(ms/600),k=knocking(),n=Math.floor(Date.now()/1000);
+ const joy=ms<happy;
+ if(k&&n!==sec){
+  sec=n;if(Date.now()<demo)extra+=per;tick();
+  [sfx.tock,sfx.ding,sfx.step][form]();sfx.coin();
+  fx('+'+per.toFixed(3),205,300,-90,-240,950,'coin');fx(['笃！','招财！','哒哒！'][form],240,315,25,-50,500);
+  if(form==0)st.fHit=1;
+  if(form==1){st.bellV+=125;st.spark=1}
+ }
+ st.mE=smooth(st.mE,k?1:0,8,dt);
+ st.cE=smooth(st.cE,(k||joy)?1:0,6.5,dt);
+ st.joyE=smooth(st.joyE,joy?1:0,9,dt);
+ st.fHit=max(0,st.fHit-dt*3.4);
+ st.cHop=max(0,st.cHop-dt*2.8);
+ st.spark=max(0,st.spark-dt*1.9);
+ // --- w0: 小和尚 & 木鱼 & 小橘猫 ---
+ const up=p<.08?0:p<.74?1-(1-(p-.08)/.66)**3:1-((p-.74)/.26)**3;
+ const hit=k&&p<.24?sin(p/.24*PI):0;
+ const u=up*st.mE,mRest=1-st.mE,X=182+2*u,Y=144-20*u+mRest*6;
+ const nod=st.fHit>0?sin(st.fHit*PI)*3.5:0,mBr=sin(ms/650);
+ $('#slv').setAttribute('d',`M150 146Q${X-18} ${Y-20} ${X-4} ${Y-10}L${X+2} ${Y+13}Q${X-6} ${Y+40} 154 192`);
+ tf('#stick',`translate(${X+4} ${Y}) rotate(${9-60*u+mRest*8})`);tf('#palm',`translate(${X+4} ${Y+1})`);
+ tf('#mb',`translate(130 218) scale(${1+mBr*.014} ${1-mBr*.016}) translate(-130 -218)`);
+ tf('#mh',`translate(0 ${mBr*1.2+nod*.5-st.joyE*3}) rotate(${(u-.3)*2.5+nod*.8+sin(ms/160)*st.joyE*4} 127 136)`);
+ const fSq=st.fHit*sin(st.fHit*PI*2.2);
+ tf('#fish',`translate(214 218) scale(${1+fSq*.085} ${1-fSq*.095}) translate(-214 -218)`);
+ const hopY=-sin(st.cHop*PI)*14,catBr=sin(ms/720+1),tSw=sin(ms/520)*7+sin(st.cHop*PI*3)*8;
+ const ctD=`M22 212Q${-2+tSw*.4} ${204-tSw*.3} ${10+tSw} ${180-abs(tSw)*.25}`;
+ $('#tailO').setAttribute('d',ctD);$('#tailI').setAttribute('d',ctD);
+ tf('#catBody',`translate(50 ${220+hopY}) scale(${1+catBr*.02-st.cHop*.04} ${1-catBr*.025+st.cHop*.06}) translate(-50 -220)`);
+ // --- w1: 招财猫 (丝滑招手 + 物理铃铛 + 摆尾 + 闪金小判) ---
+ const uC=(p-.04+1)%1,uH=(p-.13+1)%1;
+ const waveC=(.5+.5*cos(2*PI*uC)+.11*cos(4*PI*uC)-.11);
+ const waveH=(.5+.5*cos(2*PI*uH)+.11*cos(4*PI*uH)-.11);
+ const q=min(1,max(0,waveC*st.cE+st.joyE*.18*sin(ms/95)));
+ const qH=min(1,max(0,waveH*st.cE));
+ const cBr=sin(ms/680),cIdle=1-st.cE;
+ tf('#cbody',`translate(132 206) scale(${1+cBr*.013+q*.016} ${1-cBr*.016-q*.018}) rotate(${(q-.35)*2.2+sin(ms/150)*st.joyE*2.5}) translate(-132 -206)`);
+ const earTwitch=(ms%4600<220)?sin((ms%4600)/220*PI)*9:0;
+ tf('#ch',`translate(0 ${cBr*1.2+qH*2.2-st.joyE*3.5}) rotate(${(qH-.35)*4.2+sin(ms/140)*st.joyE*3.5} 132 126)`);
+ tf('#earL',`rotate(${-qH*4.5-earTwitch} 84 54)`);tf('#earR',`rotate(${qH*4.5+earTwitch*.5} 180 54)`);
+ tf('#cwhis',`translate(0 ${qH*.9})`);
+ const aX=205-q*2.5,aY=105+q*9;
+ const armD=`M166 138Q186 133 ${(aX-13).toFixed(1)} ${(aY+10).toFixed(1)}L${(aX+12).toFixed(1)} ${(aY+11).toFixed(1)}Q215 162 170 176Z`;
+ $('#armFill').setAttribute('d',armD);$('#armClipP').setAttribute('d',armD);
+ $('#armOut').setAttribute('d',`M168 138Q186 133 ${(aX-13).toFixed(1)} ${(aY+10).toFixed(1)}M${(aX+12).toFixed(1)} ${(aY+11).toFixed(1)}Q215 162 170 176`);
+ tf('#carm',`rotate(${(-3+q*7-cIdle*5).toFixed(2)} 174 152)`);
+ tf('#cpaw',`translate(${aX.toFixed(1)} ${aY.toFixed(1)}) translate(0 10) scale(${(1+q*.04).toFixed(3)} ${(1-q*.18).toFixed(3)}) rotate(${(-q*10).toFixed(1)}) translate(0 -10)`);
+ tf('#pads',`translate(0 ${(q*2.6).toFixed(1)}) scale(1 ${(1-q*.18).toFixed(3)})`);
+ $('#pawBack').setAttribute('opacity',(q*.82).toFixed(2));
+ const bellForce=(q-.5)*65+sin(ms/420)*(k?12:2);
+ st.bellV+=(bellForce-st.bellA*34-st.bellV*4.4)*dt;st.bellA=max(-24,min(24,st.bellA+st.bellV*dt));
+ tf('#bell',`rotate(${st.bellA} 132 132)`);
+ const tasAng=st.bellA*.28+sin(ms/520)*2.5;
+ tf('#tasL',`rotate(${tasAng} 50 207)`);tf('#tasR',`rotate(${-tasAng} 214 207)`);
+ const tailT=ms/(k?250:680),tx1=44+sin(tailT)*9,ty1=168+cos(tailT)*6,tx2=52+sin(tailT-.7)*14,ty2=146+cos(tailT-.7)*7;
+ const tailD=`M86 192C56 198 ${tx1} ${ty1} ${tx2} ${ty2}`;
+ $('#ctailO').setAttribute('d',tailD);$('#ctailI').setAttribute('d',tailD);
+ $('#ctailTip').setAttribute('d',`M${tx2-sin(tailT-.7)*3} ${ty2+6}Q${tx2} ${ty2+2} ${tx2} ${ty2}`);
+ const shPos=((ms%2400)/2400)*100-20;
+ tf('#kobanShine',`translate(${shPos} 0) rotate(22 132 180)`);
+ const spS=st.spark>0?sin(st.spark*PI):(.35+.25*sin(ms/450))*st.cE;
+ tf('#sp1',`translate(236 98) scale(${spS}) rotate(${ms/18%360}) translate(-236 -98)`);
+ tf('#sp2',`translate(62 138) scale(${spS*.85}) rotate(${-ms/22%360}) translate(-62 -138)`);
+ $('#cspark').setAttribute('opacity',(spS*.95).toFixed(2));
+ // --- w2: 仓鼠跑轮 (惯性滑行 + 前腿齐后腿齐短腿蹦跑 + 颊囊耳朵跟随) ---
+ st.hSpd=smooth(st.hSpd,k?1:0,k?5.5:2.3,dt);
+ if(st.hSpd>.005){st.hPh+=dt*(2.6+15.4*st.hSpd);st.wAng=(st.wAng+dt*275*st.hSpd)%360;st.wSet=st.hSpd}
+ else if(st.wSet>.002){st.wSet*=exp(-4*dt)}
+ const settleOsc=(1-st.hSpd)*st.wSet*sin(ms/110)*5;
+ tf('#wheel',`rotate(${st.wAng+settleOsc} 130 112)`);
+ const hSt=sin(st.hPh),hBo=max(0,-hSt),hBr=sin(ms/560);
+ const hX=-12+st.hSpd*(1+hSt*2.2),hY=-6-st.hSpd*(1.2+hBo*3.5)+(1-st.hSpd)*hBr*1-st.joyE*3.5;
+ const hRot=st.hSpd*(-2.5-hSt*3.2)+sin(ms/130)*st.joyE*3;
+ const hSx=1+st.hSpd*hSt*.048,hSy=1-st.hSpd*hSt*.04+(1-st.hSpd)*hBr*.022;
+ tf('#ham',`translate(${hX.toFixed(1)} ${hY.toFixed(1)}) translate(140 164) rotate(${hRot.toFixed(2)}) scale(${hSx.toFixed(3)} ${hSy.toFixed(3)}) translate(-140 -164)`);
+ const fAng=(-hSt*30-4)*st.hSpd,bAng=(hSt*32+4)*st.hSpd;
+ const fLift=max(0,hSt)*2.2*st.hSpd,bLift=max(0,-hSt)*2.2*st.hSpd;
+ tf('#hlegF',`translate(162 ${(173-fLift).toFixed(1)}) rotate(${fAng.toFixed(1)})`);
+ tf('#hlegB',`translate(120 ${(173-bLift).toFixed(1)}) rotate(${bAng.toFixed(1)})`);
+ const earFlop=-st.hSpd*11+sin(st.hPh-.85)*8.5*st.hSpd+((ms%5200<200)?sin((ms%5200)/200*PI)*10:0);
+ tf('#hearN',`rotate(${earFlop} 162 128)`);tf('#hearF',`rotate(${earFlop*.7} 154 126)`);
+ tf('#htail',`translate(0 ${sin(st.hPh-1.1)*2.5*st.hSpd}) rotate(${sin(st.hPh-1.1)*10*st.hSpd} 83 157)`);
+ tf('#hcheek',`translate(177 160) scale(${1+sin(st.hPh-.5)*.06*st.hSpd} ${1-sin(st.hPh-.5)*.06*st.hSpd}) translate(-177 -160)`);
+ tf('#hwhis',`rotate(${sin(ms/120)*3.5*st.hSpd} 195 156)`);
+ $('#hbrow').setAttribute('opacity',max(0,(st.hSpd-.55)*2.1).toFixed(2));
+ const swA=max(0,(st.hSpd-.65)*2.8)*(.5+.5*sin(ms/260));
+ $('#hsweat').setAttribute('opacity',swA.toFixed(2));tf('#hsweat',`translate(0 ${(1-swA)*4})`);
+ $('#hspeed').setAttribute('opacity',(st.hSpd*.85).toFixed(2));
+ const dustA=max(0,(st.hSpd-.35)*1.5);$('#hdust').setAttribute('opacity',dustA.toFixed(2));
+ if(dustA>.02){for(let j=0;j<3;j++){const dp=(st.hPh*.32+j/3)%1;tf('#du'+j,`translate(${(-dp*13).toFixed(1)} ${(-dp*11).toFixed(1)}) scale(${(1-dp*.65).toFixed(2)})`)}}
+ const wsY=79+sin(ms/160)*1.6*st.hSpd;
+ $('#wSurf').setAttribute('d',`M230 ${wsY}Q239 ${wsY-3+cos(ms/140)*2*st.hSpd} 248 ${wsY}V105Q248 111 239 111Q230 111 230 105Z`);
+ tf('#wbub',`translate(0 ${-((ms/45)%18)*st.hSpd})`);
+ // --- 眼睛/睡眠/敲击特效 ---
+ const shut=joy||!k||ms%3800<140;
+ $('#open').style.display=shut?'none':'';$('#shut').style.display=shut?'':'none';
+ $('#zz').style.opacity=k||joy?0:.5+b*.5;
+ tf('#zz',`translate(${sin(ms/700)*3} ${-abs(sin(ms/700))*5})`);
+ $('#pow').style.opacity=form?0:hit;
+ if(!form)tf('#pow',`translate(245 162) scale(${.75+hit*.35}) translate(-245 -162)`);
+ $('#copen').style.display=shut?'none':'';$('#cshut').style.display=shut?'':'none';
+ $('#hopen').style.display=shut?'none':'';$('#hshut').style.display=shut?'':'none';
+ if(partying)crew.forEach((c,idx)=>dance(c,max(0,ms-t0)/1000,dt,idx));
+ requestAnimationFrame(frame);
+}
+const tube=(d,c,w)=>{for(const[i,el]of[...d.el].entries())el.setAttribute('d',d.d),el.style.cssText=`fill:none;stroke-linecap:round;stroke:${i?c:'#6b3b2a'};stroke-width:${i?w:w+7.4}`};
+const two=k=>`<path class="${k}"/><path class="${k}"/>`;
+const hand=k=>`<g class="${k}"><path class="o" fill="#ffd9bd" d="M-12 4Q-24-6-18-13Q-13-16-9-9L-12-27Q-7-35-3-27L-2-12L1-32Q7-39 10-30L8-11L15-27Q22-31 22-23L16-6Q22 14 2 17Q-9 17-12 4Z"/><path d="M-4 3q5 4 10 0" fill="none" stroke="#d89b78" stroke-width="2" stroke-linecap="round"/></g>`;
+function guy(shirt){return `<svg viewBox="0 0 220 310"><defs><radialGradient id="dgS" cx=".38" cy=".28" r=".78"><stop offset="0" stop-color="#ffecdc"/><stop offset=".68" stop-color="#ffd5b6"/><stop offset="1" stop-color="#f0b690"/></radialGradient></defs>
+<ellipse class="shd" cx="110" cy="298" rx="80" ry="10" fill="#6b3b2a" opacity=".16"/>${two('l0')}${two('l1')}
+<g class="o" fill="#fff">
+ <g class="s0"><path d="M-26 0q0-18 22-18t28 18Z"/><path d="M-24-3H22" stroke="#ff8fab" stroke-width="4" stroke-linecap="round"/></g>
+ <g class="s1"><path d="M-24 0q6-18 28-18t22 18Z"/><path d="M-22-3H24" stroke="#ff8fab" stroke-width="4" stroke-linecap="round"/></g>
+</g>
+<g class="up">
+ <path class="o" fill="${shirt}" d="M73 160Q110 144 147 160L139 228Q110 238 81 228Z"/>
+ <path d="M84 166L89 222" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".22"/>
+ <path d="M91 160q19 34 38 0" fill="none" stroke="#ffd45c" stroke-width="6" stroke-linecap="round"/>
+ <circle class="o" cx="110" cy="190" r="8.5" fill="#ffd45c"/><circle cx="108" cy="188" r="2.5" fill="#fff" opacity=".65"/>
+ <g class="hd">
+  <g class="o" fill="url(#dgS)"><circle cx="50" cy="106" r="11"/><circle cx="170" cy="106" r="11"/><ellipse cx="110" cy="100" rx="60" ry="56"/></g>
+  <path class="o" fill="#3b2b33" d="M50 94L46 34Q52 24 64 24H156Q170 26 173 36L170 94L156 65Q110 52 64 65Z"/>
+  <path d="M68 34h54" stroke="#fff" stroke-width="5.5" stroke-linecap="round" opacity=".32"/>
+  <path class="o" fill="#2b2230" d="M59 88h44q0 32-22 32T59 88ZM117 88h44q0 32-22 32t-22-32ZM103 93h14"/>
+  <path d="M67 96l13 0M71 104l7 0M126 96h13M130 104h7" stroke="#fff" stroke-width="4.2" stroke-linecap="round" opacity=".9"/>
+  <g fill="#ff8fab" opacity=".68"><ellipse cx="72" cy="128" rx="11" ry="6"/><ellipse cx="148" cy="128" rx="11" ry="6"/></g>
+  <path class="o" fill="#c94b5b" d="M94 131q16 6 34-3q-5 24-20 21q-12-2-14-18Z"/>
+  <path d="M99 135q11 3 23-1" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+ </g>
+ ${two('a0')}${two('a1')}${hand('h0')}${hand('h1')}
+</g></svg>`}
+function dance(c,t,dt,idx=1){
+ const beat=t/(2*D[dn].s)+(idx-1)*.04,q=v=>c.root.querySelector(v),set=(v,x)=>{const el=q(v);if(el)el.setAttribute('transform',x)},svg=q('svg'),b=abs(sin(beat*PI)),a=beat*2*PI;
+ let bob=b*13.5,sway=sin(beat*PI)*11.5,spread=38,H;
+ const sqX=1+b*.045,sqY=1-b*.05;
+ if(dn==1){
+  const tx=[-1,0,1,0][(beat|0)%4],d=(beat/2|0)%2?1:-1;
+  c.p=smooth(c.p,tx*42,11,dt);const v=tx*42-c.p;
+  svg.style.transform=`translateX(${c.p.toFixed(1)}px) skewX(${(-v*.22).toFixed(2)}deg)`;
+  svg.style.filter=abs(v)>.8?`drop-shadow(${(-v*.8).toFixed(1)}px 0 0 #ff2d5588) drop-shadow(${(-v*1.5).toFixed(1)}px 0 0 #00e5ff55)`:'';
+  bob=14+b*10;sway=d*12;spread=54;
+  H=d>0?[[46,66],[198,174]]:[[22,174],[174,66]];
+  set('.scarf',`rotate(${max(-24,min(24,-v*.65)).toFixed(1)} 118 164)`);
+ }else{
+  svg.style.transform='';svg.style.filter='';
+  const sec=(beat/8|0)%3,[tx,ty]=(dn==2?[[110,160],[110,110],[110,60]]:[[62,170],[158,170],[110,28]])[sec];
+  c.x=smooth(c.x,tx,5.8,dt);c.y=smooth(c.y,ty,5.8,dt);
+  H=[-1,1].map((d,k)=>dn==2?[c.x+d*(72+sin(a/2)*18),c.y+sin(a/2+k*PI)*30]:[c.x+d*(sec==2?58:20)+cos(a+k*PI)*30,c.y+sin(a+k*PI)*27]);
+ }
+ set('.shd',`translate(110 298) scale(${(1+b*.08).toFixed(3)} 1) translate(-110 -298)`);
+ set('.up',`translate(${sway.toFixed(1)} ${bob.toFixed(1)}) translate(110 225) scale(${sqX.toFixed(3)} ${sqY.toFixed(3)}) translate(-110 -225)`);
+ set('.hd',`rotate(${(sin(beat*PI)*(dn==1?4.5:10.5)).toFixed(1)} 110 150)`);
+ H.forEach(([hx,hy],k)=>{const d=k?1:-1,sx=110+d*33,foot=110+d*spread;
+  const elX=dn==1?((hy<110)?sx+d*48:(sx+hx)/2+d*18):((sx+hx)/2+d*30);
+  const elY=dn==1?((hy<110)?126:(170+hy)/2+22):((170+hy)/2+28);
+  tube({el:c.root.querySelectorAll('.a'+k),d:`M${sx} 170Q${elX.toFixed(1)} ${elY.toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)}`},dn==1?'#24222e':'#ffd9bd',13);
+  set('.h'+k,`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(dn==1?(hy<110?d*25:d*75):sin(a*(dn?.5:1.5)+k*2)*(dn?34:76)).toFixed(1)}) scale(${d*-1.15} 1.15)`);
+  tube({el:c.root.querySelectorAll('.l'+k),d:`M${(110+d*17+sway).toFixed(1)} ${(220+bob).toFixed(1)}Q${(foot+d*bob*1.65).toFixed(1)} ${(252+bob/2).toFixed(1)} ${foot} 282`},'#3b4058',19);
+  set('.s'+k,`translate(${foot} 297) rotate(${(d*b*4).toFixed(1)})`)});
+}
+function build(){
+ const el=$('#crew');el.innerHTML=[0,1,2].map(i=>`<div class="d"><b>${'下班啦'[i]}</b>${guy([['#4fc3c7','#ff7ca8','#8f7bff'],['#24222e','#24222e','#24222e'],['#ff4d4d','#ff4d4d','#ff4d4d']][dn][i])}</div>`).join('');
+ $('#rays').style.background=['','repeating-conic-gradient(#151226ee 0 10deg,#35164aee 0 20deg)','repeating-conic-gradient(#ffd0c2cc 0 10deg,#ffe9a8cc 0 20deg)'][dn];
+ crew=[...el.children].map(root=>{const q=v=>root.querySelector(v),add=(v,x,w='beforeend')=>q(v).insertAdjacentHTML(w,x);
+  if(dn==1)add('.hd','<path class="o" fill="#c4213f" d="M72 148Q110 170 148 148L144 166Q110 176 76 162Z"/><g class="scarf"><path class="o" fill="#c4213f" d="M112 162L130 164L140 206L118 202Z"/><path d="M123 170L131 198" stroke="#ff7a8a" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><path class="o" fill="#1b1924" d="M58 62L68 14Q110 0 152 14L162 62Z"/><path d="M62 52H158" stroke="#c4213f" stroke-width="11"/><path d="M74 26Q110 14 146 26" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".2"/><ellipse class="o" fill="#1b1924" cx="110" cy="64" rx="84" ry="12"/>');
+  if(dn==2){add('.hd','<g class="o" fill="#4a3038">'+[[52,82],[56,56],[74,37],[98,28],[124,28],[148,38],[164,57],[168,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="19"/>`).join('')+'</g><circle class="o" fill="#ff5c8a" cx="160" cy="36" r="13"/><circle cx="160" cy="36" r="4.5" fill="#ffd45c"/>');
+   for(const k of[0,1])q('.h'+k).innerHTML='<path class="o" fill="#ff5c8a" d="M0 6L-52-32Q0-88 52-32Z"/><path d="M0 6L-40-32Q0-72 40-32Z" fill="#ff8fab" opacity=".6"/><path stroke="#ffd45c" stroke-width="2.6" stroke-linecap="round" fill="none" d="M0 6L-27-50M0 6V-58M0 6L27-50"/><rect class="o2" x="-5" y="0" width="10" height="14" rx="4" fill="#d48a46"/><circle class="o2" cx="0" cy="7" r="10.5" fill="#ffd9bd"/><path d="M-5 4q5-2 10 0M-5 9q5-2 10 0" fill="none" stroke="#c88a68" stroke-width="2" stroke-linecap="round"/>'}
+  return{root,x:110,y:170,p:0}});
+ return[...el.children]}
+async function start(){
+ if(partying)return;partying=true;dancing=true;au();$('#form').hidden=true;
+ sfx.magic();const m=$('#monk');happy=performance.now()+2000;
+ await m.animate([{transform:'none'},{transform:'scale(1.1,.85)'},{transform:'translateY(-70px) rotate(360deg) scale(1.15)'},{transform:'translateY(-50px) rotate(720deg) scale(.1)'}],{duration:1100,fill:'forwards'}).finished;
+ puff(150,270,120);sfx.boom();await wait(350);
+ let x,y;try{[x,y]=await call('party',{on:true})}catch{x=150;y=220}
+ $('#widget').hidden=true;await wait(150);
+ dn=(dn+1)%3;localStorage.dn=dn;const ds=build();
+ ds[0].style.visibility=ds[2].style.visibility='hidden';$('#party').hidden=false;
+ const dx=x-innerWidth/2,dy=y-innerHeight/2;
+ sfx.boing();await ds[1].animate([{transform:`translate(${dx}px,${dy}px) scale(.25)`},{transform:`translate(${dx/2}px,-20vh) scale(.7) rotate(360deg)`},{transform:'rotate(360deg) scale(1.15,.85)'},{transform:'rotate(360deg)'}],{duration:1300,easing:'ease-in-out'}).finished;
+ puff(innerWidth/2,innerHeight*.6,innerWidth*.35);sfx.boom();sfx.magic();say();
+ [0,2].forEach(i=>{ds[i].style.visibility='';ds[i].style.transform=`translateX(${(i-1)*33}vw)`});
+ while(partying){for(let i=0;i<5;i++)fx(['🎉','✨','💖','⭐','🎵'][i],R()*innerWidth,-40,R()*160-80,innerHeight+80,2600+R()*1800);await wait(450)}
+}
+$('#x').onclick=async()=>{partying=dancing=false;window.speechSynthesis?.cancel();await call('party',{on:false});$('#party').hidden=true;$('#crew').innerHTML='';crew=[];
+ document.querySelectorAll('.fx').forEach(e=>e.remove());$('#monk').getAnimations().forEach(a=>a.cancel());$('#widget').hidden=false};
+const label=()=>$('#snd').textContent=['🔊','🔔','🔇'][mode];label();$('#snd').title='全部声音 / 关闭敲木鱼配乐 / 静音';
+$('#snd').onclick=()=>{mode=(mode+1)%3;try{localStorage.mode=mode}catch{}label();sfx.pop()};
+addEventListener('pointerdown',au);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sfx.pop();
+ const r=document.createElement('span');r.className='btn-rip';
+ const x=e.clientX||(b.getBoundingClientRect().left+b.offsetWidth/2),y=e.clientY||(b.getBoundingClientRect().top+b.offsetHeight/2);
+ document.body.append(r);
+ r.animate([{transform:`translate(${x-7}px,${y-7}px) scale(.4)`,opacity:.95},{transform:`translate(${x-7}px,${y-7}px) scale(3.2)`,opacity:0}],{duration:360,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}).onfinish=()=>r.remove()});
+$('#demo').onclick=()=>{demo=Date.now()+15000};
+$('#cat').onclick=e=>{e.stopPropagation();st.cHop=1;sfx.meow();fx('喵~',40,330,20,-70,900)};
+$('#monk').onclick=()=>{happy=performance.now()+1500;demo=Date.now()+15000;sfx.magic();for(let i=0;i<6;i++)fx('💗',60+R()*170,260,R()*60-30,-120,900+R()*500)};
+let cd=0;
+const stopOff=()=>{clearInterval(cd);cd=0;$('#off').textContent='💤 下班关机'};
+$('#off').onclick=()=>{if(cd)return stopOff();let n=10;const show=()=>$('#off').textContent=`${n} 秒后关机（点我取消）`;show();
+ cd=setInterval(async()=>{if(--n>0)return show();stopOff();if(!T){$('#off').textContent='预览页面不会真的关机';return}
+  try{await call('shutdown')}catch{$('#off').textContent='关机失败，请手动关机'}},1000)};
+$('#x').addEventListener('click',stopOff);
+$('#skin').onclick=()=>{skin=(skin+1)%3;try{localStorage.skin_v2=skin}catch{}setForm()};
+$('#next').onclick=()=>{dn=(dn+1)%3;localStorage.dn=dn;cur=null;build().forEach((d,i)=>d.style.transform=`translateX(${(i-1)*33}vw)`)};
+$('#test').onclick=start;$('#quit').onclick=()=>call('quit');
+$('#set').onclick=()=>{const f=$('#form').elements;for(const k in cfg)f[k][k==='weekend'?'checked':'value']=cfg[k];f.scale.value=wScale;$('#scVal').textContent=Math.round(wScale*100)+'%';$('#form').hidden=false};
+$('#cancelSet').onclick=()=>{$('#form').hidden=true};
+$('#form').elements.scale.oninput=e=>applyScale(+e.target.value);
+$('#widget').addEventListener('wheel',e=>{if(!partying&&(e.ctrlKey||e.metaKey)){e.preventDefault();applyScale(wScale+(e.deltaY<0?.05:-.05))}},{passive:false});
+$('#xhsBtn').onclick=()=>{if(T)call('open_xhs');else window.open('https://www.xiaohongshu.com/user/profile/655e151e00000000020343b8','_blank')};
+let hovT=0,monkHov=0;
+$('#widget').addEventListener('pointerenter',()=>{clearTimeout(hovT);$('#widget').classList.add('hovering')});
+$('#widget').addEventListener('pointerleave',()=>{hovT=setTimeout(()=>$('#widget').classList.remove('hovering'),260)});
+$('#monk').addEventListener('pointerenter',()=>{const now=performance.now();if(now-monkHov>1000){monkHov=now;fx('✨',120+R()*40,210,R()*30-15,-45,650)}});
+if(T&&T.event){T.event.listen('tray-action',({payload:a})=>{
+ if(a==='open_settings')$('#set').click();
+ else if(a==='trigger_demo')$('#demo').click();
+ else if(a==='trigger_party')start();
+ else if(a==='scale_up'){applyScale(wScale+.1);sfx.pop()}
+ else if(a==='scale_down'){applyScale(wScale-.1);sfx.pop()}
+ else if(a==='scale_reset'){applyScale(1);sfx.pop()}
+ else if(a.startsWith('skin_')){skin=+a.slice(5);try{localStorage.skin_v2=skin}catch{}setForm();sfx.pop()}
+ else if(a.startsWith('mode_')){mode=+a.slice(5);try{localStorage.mode=mode}catch{}label();sfx.pop()}
+ else if(a.startsWith('dn_')){dn=+a.slice(3);try{localStorage.dn=dn}catch{}cur=null;if(partying)build().forEach((d,i)=>d.style.transform=`translateX(${(i-1)*33}vw)`);sfx.pop()}
+})}
+applyScale(wScale);
+$('#form').onsubmit=ev=>{ev.preventDefault();const f=ev.target.elements;
+ if(f.end.value<=f.start.value){f.end.setCustomValidity('下班要晚于上班');f.end.reportValidity();return}
+ cfg={pay:+f.pay.value,start:f.start.value,end:f.end.value,weekend:f.weekend.checked};try{localStorage.cfg=JSON.stringify(cfg)}catch{}
+ last=null;$('#form').hidden=true;tick()};
+$('#form').oninput=()=>$('#form').elements.end.setCustomValidity('');
+$('#widget').onmousedown=ev=>{if(T&&!ev.target.closest('button,form,#monk'))T.window.getCurrentWindow().startDragging()};
+tick();setInterval(tick,200);requestAnimationFrame(frame);
+</script></html>
