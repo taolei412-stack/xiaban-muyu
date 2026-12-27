@@ -22,7 +22,7 @@ jobs:
         with:
           workspaces: src-tauri
       - name: Build Tauri v2 (Windows x64)
-        run: npx --yes @tauri-apps/cli@2 build
+        run: npx --yes @tauri-apps/cli@2 build --bundles nsis
       - name: Collect Windows artifacts
         shell: pwsh
         run: |
