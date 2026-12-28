@@ -52,7 +52,8 @@ jobs:
       - name: Collect macOS artifacts
         run: |
           mkdir -p dist-mac
-          hdiutil create -volname "下班木鱼" -srcfolder "src-tauri/target/release/bundle/macos/下班木鱼.app" -ov -format UDZO "dist-mac/下班木鱼_0.1.0_macOS_AppleSilicon.dmg"
+          VER=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          hdiutil create -volname "下班木鱼" -srcfolder "src-tauri/target/release/bundle/macos/下班木鱼.app" -ov -format UDZO "dist-mac/下班木鱼_${VER}_macOS_AppleSilicon.dmg"
           ls -la dist-mac
       - uses: actions/upload-artifact@v4
         with:
